@@ -1,0 +1,116 @@
+{
+  "segment": {
+    "type": "object",
+    "description": "[分段] 把 LLM 的长文本输出分段回复",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "description": "启用分段",
+        "default": true
+      },
+      "interrupt_enabled": {
+        "type": "bool",
+        "description": "启用分段中断",
+        "hint": "发出新消息时打断正在发送的剩余分段。仅同发送者的消息可打断。",
+        "default": true
+      },
+      "hard_separators": {
+        "type": "list",
+        "description": "硬性分隔字符串",
+        "hint": "这些字符串将不受「单段最少字符数」与「最多分几段」限制，但仍被受保护区间（URL / 成对符号）、以及超长跳过阈值限制。（注：直接写 [\n] 或者 [\n\n] 貌似会被web UI还原导致无法正常使用）",
+        "default": [
+          "\\n",
+          "\\n\\n"
+        ]
+      },
+      "terminators": {
+        "type": "string",
+        "description": "句末终止字符",
+        "hint": "断句符号，可留空。",
+        "default": "。！？…～!?~"
+      },
+      "ascii_period_boundary": {
+        "type": "bool",
+        "description": "半角句点是否算终止字符（实验性功能）",
+        "hint": "用于英文的分段，仅当半角句点其后是空白 + 大写 ASCII 字母，如 [Hello. World.]。如果把 [.] 写进句末终止字符，像 [3.14] 这样的小数也会被切分。已知缺陷：[Dr. Smith] 这样的缩写会被误切。",
+        "default": false
+      },
+      "protect_pairs": {
+        "type": "bool",
+        "description": "成对符号内部不分段",
+        "hint": "当前支持的成对符号：（） () 【】 [] {} 「」 『』 《》 〈〉 “” ‘’",
+        "default": true
+      },
+      "url_pattern": {
+        "type": "string",
+        "description": "URL 保护正则",
+        "hint": "默认即内置的受限字符类，一般不用改；留空则不保护 URL（URL 内部照常按标点切分）。",
+        "default": "https?://[^\\s。！？…～，、；：）」』】》〉<>\"'`]+"
+      },
+      "min_segment_chars": {
+        "type": "int",
+        "description": "单段最少字符数",
+        "hint": "过短的段会与相邻段合并，设为 0 则禁用该功能。",
+        "default": 8
+      },
+      "max_segments": {
+        "type": "int",
+        "description": "最多分几段",
+        "hint": "超出时会合并最短的相邻段，直到满足上限。设为 0 则不限段数",
+        "default": 8
+      },
+      "min_total_chars": {
+        "type": "int",
+        "description": "整段文本少于该长度时不分段",
+        "hint": "推荐设置为 0。短回复也可能应该换行，设为 0 则禁用该功能。",
+        "default": 0
+      },
+      "max_total_chars": {
+        "type": "int",
+        "description": "整段文本多于该长度时不分段",
+        "hint": "超长跳过阈值。适合代码块、列表等不适合拆分的长内容。建议 200~300, 设为 0 则禁用该功能。",
+        "default": 200
+      },
+      "interval_min_ms": {
+        "type": "int",
+        "description": "分段发送最小间隔（毫秒）",
+        "default": 700
+      },
+      "interval_max_ms": {
+        "type": "int",
+        "description": "分段发送最大间隔（毫秒）",
+        "default": 1600
+      }
+    }
+  },
+  "aggregate": {
+    "type": "object",
+    "description": "消息聚合",
+    "items": {
+      "enabled": {
+        "type": "bool",
+        "description": "启用消息聚合",
+        "hint": "将同一发送者短时间内发送的多条消息合并为一次请求",
+        "default": false
+      },
+      "window_ms": {
+        "type": "int",
+        "description": "消息聚合静默期（毫秒）",
+        "hint": "在该时间窗口内，同一发送者的消息会被合并",
+        "default": 1500
+      },
+      "max_window_ms": {
+        "type": "int",
+        "description": "消息聚合硬上限（毫秒）",
+        "hint": "超出此时间窗口的消息不再被合并，避免长时间等待。设为 0 则禁用该功能。",
+        "default": 5000
+      },
+      "max_messages": {
+        "type": "int",
+        "description": "单个窗口最多聚合的消息条数",
+        "hint": "在消息聚合静默期内，同一发送者发送的消息最多合并的数量",
+        "default": 8
+      }
+    }
+  }
+}
