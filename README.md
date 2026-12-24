@@ -22,6 +22,10 @@ _✨ 分段发送 · 可被打断 · 消息聚合 —— 让机器人的对话�
 - 把 LLM 的长回复切成多段、允许被打断；
 - 同一消息来源（umo）短时间内连续发送的多条消息聚合成一次请求。
 
+本插件的起点是 [本地智能分段](https://github.com/LinJohn8/astrbot_plugin_custome_segment_reply)，分段的思路（标点断句、成对符号保护、短尾合并、纯本地计算）与它同源，特此致谢。
+
+两者分段功能重叠，都会接管 AstrBot 的发送行为。若不需要中断和聚合的功能，只想要轻量、最基础的分段功能，仍推荐去用它。
+
 ---
 
 ## 🚀 功能
@@ -123,6 +127,7 @@ _✨ 分段发送 · 可被打断 · 消息聚合 —— 让机器人的对话�
 ## 🙏 致谢
 
 - [AstrBot](https://github.com/Soulter/AstrBot)
+- [astrbot_plugin_custome_segment_reply](https://github.com/LinJohn8/astrbot_plugin_custome_segment_reply) （作者 [LinJohn8](https://github.com/LinJohn8)）
 
 ---
 
