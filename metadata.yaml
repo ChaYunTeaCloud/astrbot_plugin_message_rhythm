@@ -1,4 +1,5 @@
 name: astrbot_plugin_message_rhythm
+display_name: 消息节拍器
 desc: 消息节拍器：分段回复 + 分段回复中断 + 消息聚合
 version: 0.1.0
 author: 茶云
