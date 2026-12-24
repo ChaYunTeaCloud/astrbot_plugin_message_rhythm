@@ -1,6 +1,15 @@
 name: astrbot_plugin_message_rhythm
 display_name: 消息节拍器
-desc: 消息节拍器：分段回复 + 分段回复中断 + 消息聚合
+short_desc: 分段回复 · 分段回复中断 · 消息聚合
+desc: 把 LLM 的长回复按句切成多段逐段发出，发送中途能被用户打断；用户短时间内连续发送的消息能聚合成一次请求。
 version: 0.1.0
 author: 茶云
+repo: https://github.com/ChaYunTeaCloud/astrbot_plugin_message_rhythm
+category: utility
+tags:
+  - 分段
+  - 中断
+  - 打断
+  - 聚合
+  - 消息
 astrbot_version: ">=4.29"
