@@ -5,7 +5,7 @@ desc: 把 LLM 的长回复按句切成多段逐段发出，发送中途能被用
 version: 0.1.0
 author: 茶云
 repo: https://github.com/ChaYunTeaCloud/astrbot_plugin_message_rhythm
-category: utility
+category: ai_context
 tags:
   - 分段
   - 中断
